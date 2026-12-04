@@ -250,5 +250,33 @@ setInterval(()=>{const uid=user?.id||null;if(uid!==ncSubUser){if(ncSub)db.remove
 setInterval(ncPoll,1500);setInterval(()=>{if(nstarted){const s=Math.floor((Date.now()-nstarted)/1000);$('nxCallTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}const title=$('chatTitle');if(peer&&user&&peer.id!==user.id&&!title.querySelector('.nxDial')&&!$('send').hidden){const p=peer;const b=document.createElement('button');b.className='nxDial';b.textContent='☎';b.title='Позвонить';b.onclick=()=>ncDial(p);title.append(b);const v=document.createElement("button");v.className="nxDial";v.textContent="▣";v.title="Видеозвонок";v.onclick=()=>ncDial(p,true);title.append(v);}},500);
 
 $('nxCamera').onclick=()=>{const t=nstream?.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$('nxCamera').textContent=t.enabled?'Камера':'Камера выкл.';}};
-$('nxFlip').onclick=async()=>{if(nbusy||!npc||!nstream)return;nbusy=true;let fresh;try{const old=nstream.getVideoTracks()[0];const sender=npc.getSenders().find(x=>x.track===old);if(!sender)return;const next=nface==='user'?'environment':'user';fresh=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:next}},audio:false});const track=fresh.getVideoTracks()[0];track.enabled=old.enabled;await sender.replaceTrack(track);nstream.removeTrack(old);old.stop();nstream.addTrack(track);$('nxLocalVideo').srcObject=nstream;$('nxLocalVideo').style.transform=next==='user'?'scaleX(-1)':'none';$('nxLocalVideo').play().catch(()=>{});nface=next;fresh=null;}catch(e){alert('Не удалось сменить камеру: '+e.message);}finally{fresh?.getTracks().forEach(t=>t.stop());nbusy=false;}};
+$('nxFlip').onclick=async()=>{
+ if(nbusy||!npc||!nstream)return;
+ const old=nstream.getVideoTracks()[0], pc=npc, stream=nstream;
+ const sender=pc.getSenders().find(x=>x.track===old)||pc.getTransceivers().find(x=>x.receiver.track.kind==='video')?.sender;
+ if(!sender)return;
+ nbusy=true;const button=$('nxFlip'), camera=$('nxCamera'), previous=nface, next=previous==='user'?'environment':'user', enabled=old?.enabled??true;
+ button.disabled=true;camera.disabled=true;button.textContent='Переключение…';
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ async function attach(face){
+  let fresh;
+  try{
+   for(let i=0;i<2;i++){
+    try{fresh=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:face}},audio:false});break;}
+    catch(e){if(i===1||!['NotReadableError','AbortError'].includes(e.name))throw e;await wait(700);}
+   }
+   const track=fresh.getVideoTracks()[0];if(!track)throw Error('Нет видеопотока');
+   if(npc!==pc||nstream!==stream)throw Error('Звонок завершён');
+   track.enabled=enabled;await sender.replaceTrack(track);stream.addTrack(track);
+   const v=$('nxLocalVideo');v.srcObject=stream;v.style.transform=face==='user'?'scaleX(-1)':'none';v.play().catch(()=>{});nface=face;fresh=null;
+  }finally{fresh?.getTracks().forEach(t=>t.stop());}
+ }
+ try{
+  if(old){old.stop();stream.removeTrack(old);}
+  $('nxLocalVideo').srcObject=null;await wait(500);await attach(next);
+ }catch(e){
+  try{await wait(500);await attach(previous);alert('Не удалось сменить камеру. Предыдущая камера восстановлена: '+e.message);}
+  catch(recovery){alert('Камера недоступна. Голосовой разговор может продолжаться. Попробуй сменить камеру снова: '+recovery.message);}
+ }finally{button.disabled=false;camera.disabled=false;button.textContent='Сменить камеру';nbusy=false;}
+};
 </script></body></html>
