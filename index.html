@@ -293,6 +293,13 @@ async function nxPushSave(token){const uid=user?.id;if(!uid||!token)return;const
 async function nxPushOpenChat(action){
  const d=action?.notification?.data; const uid=user?.id;
  if(!uid)return;
+ if(d?.type==='channel_post'){
+  if(d.receiver_id!==uid||typeof d.channel_id!=='string'||!(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(d.channel_id)))return;
+  const sub=await db.from('nx_channel_subs').select('channel_id').eq('channel_id',d.channel_id).eq('user_id',uid).maybeSingle();
+  if(sub.error)throw sub.error;if(!sub.data||user?.id!==uid)return;
+  const channel=await db.from('nx_channels').select('*').eq('id',d.channel_id).maybeSingle();
+  if(channel.error)throw channel.error;if(channel.data&&user?.id===uid)await nxChannelOpen(channel.data);return;
+ }
  if(d?.type==='group_message'){
   if(d.receiver_id!==uid||typeof d.group_id!=='string'||!(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(d.group_id)))return;
   const membership=await db.from('nexora_group_members').select('group_id').eq('group_id',d.group_id).eq('user_id',uid).maybeSingle();
