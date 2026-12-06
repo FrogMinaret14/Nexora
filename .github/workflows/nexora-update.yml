@@ -1,0 +1,78 @@
+name: Nexora Auto Update
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - '**.css'
+      - '**.js'
+      - '**.png'
+      - 'manifest.webmanifest'
+      - '.github/workflows/nexora-update.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nexora-auto-update
+  cancel-in-progress: false
+
+jobs:
+  build-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Nexora
+        uses: actions/checkout@v4
+
+      - name: Build update
+        run: |
+          mkdir -p bundle dist
+
+          cp index.html bundle/
+
+          for file in *.css *.js *.png *.webmanifest; do
+            if [ -f "$file" ]; then
+              cp "$file" bundle/
+            fi
+          done
+
+          cd bundle
+          zip -r ../dist/nexora.zip .
+          cd ..
+
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+
+          with open("dist/nexora.zip", "rb") as f:
+              checksum = hashlib.sha256(f.read()).hexdigest()
+
+          version = "7.8.12." + os.environ["GITHUB_RUN_NUMBER"]
+          tag = "nexora-update-" + os.environ["GITHUB_RUN_NUMBER"]
+
+          data = {
+              "version": version,
+              "url": "https://github.com/FrogMinaret14/Nexora/releases/download/" + tag + "/nexora.zip",
+              "checksum": checksum
+          }
+
+          with open("dist/update.json", "w") as f:
+              json.dump(data, f, indent=2)
+          PY
+
+      - name: Publish update
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "nexora-update-${GITHUB_RUN_NUMBER}" \
+            dist/nexora.zip \
+            dist/update.json \
+            --title "Nexora Update ${GITHUB_RUN_NUMBER}" \
+            --notes "Automatic Nexora web update" \
+            --target "$GITHUB_SHA" \
+            --latest
