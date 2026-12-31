@@ -59,7 +59,61 @@ body.reduceMotion *,body.reduceMotion *::before,body.reduceMotion *::after{anima
 <style>html.nxAndroid #app.settingsOpen main > header{padding-top:calc(15px + max(env(safe-area-inset-top, 0px), 28px));}#people[aria-busy=true]{color:var(--muted);}</style><style>/* Prevent native selection handles on chat messages and action menus. */
 .bubble,.bubble *, .nxGroupMessage,.nxGroupMessage *,#actionOverlay .actionMenu,#actionOverlay .actionMenu *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 #actionOverlay input,#actionOverlay textarea,#actionOverlay [contenteditable=true]{-webkit-user-select:text!important;user-select:text!important}
-</style><style>#nxStickerPanel{position:fixed;inset:0;z-index:99999;background:#0009;display:flex;align-items:flex-end;justify-content:center}#nxStickerPanel .nxStickerSheet{width:min(100%,560px);max-height:75dvh;overflow:auto;background:#21182e;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;color:white}.nxStickerGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nxStickerGrid button{font-size:38px;min-height:65px;padding:4px}.nxStickerTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.nxStickerAsset{width:160px!important;max-width:100%!important;height:auto!important;object-fit:contain!important}#send #nxSticker{flex:none;padding:7px}#send #message{min-width:0}</style></head><body><section id="auth"><h1 class="logo">NEXORA</h1><p>Общайся без границ.</p><form id="login"><input id="email" type="email" placeholder="Электронная почта" required><div class="nxPasswordWrap"><input id="password" type="password" minlength="6" placeholder="Пароль" required><button type="button" id="nxPasswordToggle" aria-label="Показать пароль" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="nxPasswordSlash" d="M3 3l18 18" style="display:none"/></svg></button></div><div id="nxRegisterFields" hidden><div id="nxStrengthTrack" aria-hidden="true"><div id="nxStrengthBar"></div></div><div id="nxStrengthText" aria-live="polite">Используй длинный уникальный пароль.</div><input id="nxConfirmPassword" type="password" autocomplete="new-password" placeholder="Повтори пароль" disabled><div id="nxMatchText" aria-live="polite"></div></div><button class="primary" id="nxLoginSubmit" type="submit">Войти</button> <button type="button" id="signup">Регистрация</button><button type="button" id="nxCancelRegister" hidden>Назад ко входу</button></form><div id="authNotice" class="notice"></div></section><div id="app" hidden><nav><button id="home" class="active"><svg viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H5l2-4a8 8 0 1 1 14-4Z"/></svg>Чаты</button><button id="friends"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Контакты</button><button id="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Настройки</button><button id="profileTab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>Профиль</button></nav><aside><div class="top"><h2>Nexora</h2><button id="compose" title="Новый чат">✎</button></div><div class="account"><div id="myAvatar" class="avatar">N</div><span id="me"></span></div><input id="search" placeholder="Поиск по никнейму"><button id="find" hidden style="margin-top:8px">Найти</button><div id="results"></div><h3 id="listTitle">Чаты</h3><div id="people"></div><div id="notice" class="notice"></div></aside><main><header><button id="back">←</button> <span id="chatTitle">Личные сообщения</span></header><div id="selectionHead" hidden></div><div id="messages"><p>Выбери друга, чтобы начать общение.</p></div><div id="mediaNotice" hidden></div><form id="send" hidden><button type="button" id="attach" title="Прикрепить файл">📎</button><button type="button" id="nxSticker" title="Стикеры и GIF">☺</button><button type="button" id="voice" title="Записать голосовое">🎙</button><input type="file" id="mediaFile" hidden><input id="message" maxlength="4000" placeholder="Написать сообщение…" autocomplete="off" required><button class="primary" id="sendText" aria-label="Отправить">➤</button></form><div id="selectionFoot" hidden></div><section id="profileView" hidden><div class="profileCard"><div id="viewCover" class="cover"></div><div class="profileBody"><div id="viewAvatar"></div><h2 id="viewName"></h2><small id="viewUsername"></small><div id="viewBadges" class="badges"></div><p class="statusLine" id="viewStatus"></p><div id="viewNotice" class="notice"></div><button id="editProfile" class="primary">✎ Редактировать профиль</button><hr><h3>Биография</h3><p id="viewBio"></p><hr><h3>В Nexora с</h3><p id="viewDate"></p></div></div></section><section id="settingsView" hidden><div id="settingsRoot"><input id="settingsSearch" placeholder="Поиск настроек" aria-label="Поиск настроек"><div class="settingsGroup"><small class="groupLabel">Аккаунт</small><button class="settingsItem" id="accountSettings"><span id="settingsAvatar"></span><span class="settingsText"><strong id="settingsName"></strong><small id="settingsHandle"></small></span><span class="chev">›</span></button></div><div class="settingsGroup" id="settingsItems"></div><div class="settingsGroup"><button class="settingsItem" id="settingsLogout"><span class="settingIcon" style="background:#b94a61">↪</span><span class="settingsText">Выйти из аккаунта</span></button></div><small id="nxVersionFooter" class="groupLabel">Nexora · Dark Purple</small></div><div id="settingsDetail" hidden></div><div id="settingsNotice" class="notice"></div></section><section id="profile" hidden><h2>Мой профиль</h2><input id="username" placeholder="Никнейм (латиница, 3–24 символа)" maxlength="24"><input id="display" placeholder="Отображаемое имя" maxlength="60"><label class="fieldLabel">Аватарка</label><div id="editAvatar"></div><div class="uploadRow"><label class="nativeProfilePicker" id="pickAvatar">Выбрать из галереи<input id="avatarFile" type="file" accept="image/*" aria-label="Выбрать из галереи"></label><button id="clearAvatar">Удалить</button></div><input id="avatar" placeholder="Или прямая HTTPS-ссылка"><label class="fieldLabel">Баннер</label><div id="editCover" class="previewCover"></div><div class="uploadRow"><label class="nativeProfilePicker" id="pickBanner">Выбрать баннер<input id="bannerFile" type="file" accept="image/*" aria-label="Выбрать баннер"></label><button id="clearBanner">Удалить</button></div><input id="banner" placeholder="Или прямая HTTPS-ссылка"><label class="fieldLabel">Статус</label><input id="customStatus" maxlength="100" placeholder="Чем занимаешься?"><textarea id="bio" placeholder="О себе" maxlength="500"></textarea><label class="fieldLabel" for="profileColor">Цвет профиля</label><input id="profileColor" type="color" value="#8b5cf6"><label class="fieldLabel" for="decoration">Декорация аватарки</label><select id="decoration"><option value="none">Без декорации</option><option value="neon">Neon</option><option value="fire">Fire</option><option value="ice">Ice</option><option value="galaxy">Galaxy</option><option value="gold">Gold</option></select><label class="fieldLabel" for="presence">Статус доступности</label><select id="presence"><option value="online">В сети</option><option value="away">Отошёл</option><option value="dnd">Не беспокоить</option><option value="offline">Невидимый</option></select><button id="save" class="primary">Сохранить</button><div id="profileNotice" class="notice"></div></section></main></div><script type="module">
+</style><style>#nxStickerPanel{position:fixed;inset:0;z-index:99999;background:#0009;display:flex;align-items:flex-end;justify-content:center}#nxStickerPanel .nxStickerSheet{width:min(100%,560px);max-height:75dvh;overflow:auto;background:#21182e;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;color:white}.nxStickerGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nxStickerGrid button{font-size:38px;min-height:65px;padding:4px}.nxStickerTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.nxStickerAsset{width:160px!important;max-width:100%!important;height:auto!important;object-fit:contain!important}#send #nxSticker{flex:none;padding:7px}#send #message{min-width:0}</style><style>
+#nxStoryBar{margin:12px 0 15px;min-width:0}
+#nxStoryBar .nxs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#nxStoryBar .nxs-head strong{font-size:13px;color:#dac9f8}
+#nxStoryBar .nxs-head button{font-size:12px;padding:4px 8px;background:transparent;color:#c5a6ff}
+#nxStoryBar .nxs-track{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px 8px;margin:0 -2px;overscroll-behavior-x:contain}
+#nxStoryBar .nxs-item{background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 63px;min-width:63px;padding:0;border:0;text-align:center;border-radius:12px}
+#nxStoryBar .nxs-item:hover{background:#ffffff08}
+#nxStoryBar .nxs-ring{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#bc8cff,#7c3aed 57%,#c65de7)}
+#nxStoryBar .nxs-ring.seen{background:#59456c}
+#nxStoryBar .nxs-ring.add{background:#35244a;border:1px dashed #aa83e8}
+#nxStoryBar .nxs-ring .avatar{width:50px;height:50px;border:2px solid #1c1429;border-radius:50%;font-size:19px;flex:none}
+#nxStoryBar .nxs-plus{font-size:26px;font-weight:400;color:#d4b8ff}
+#nxStoryBar .nxs-label{display:block;width:100%;font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e4d8f6}
+#nxStoryBar .nxs-note{display:block;color:#a99abb;font-size:12px;margin:3px 0}
+#nxStoryDialog{position:fixed;inset:auto;margin:auto;width:min(100%,480px);max-width:100%;height:auto;max-height:calc(100dvh - 28px);border:1px solid #48355c;border-radius:24px;padding:0;background:#1e152b;color:#eee8fa;box-shadow:0 24px 100px #0009;overflow:auto;overscroll-behavior:contain}
+#nxStoryDialog::backdrop{background:#09060ddc;backdrop-filter:blur(8px)}
+#nxStoryDialog .nxs-page{display:flex;flex-direction:column;gap:14px;padding:18px}
+#nxStoryDialog .nxs-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#nxStoryDialog .nxs-top h2{margin:0;font-size:18px;min-width:0;overflow-wrap:anywhere}
+#nxStoryDialog .nxs-top button{flex:none;padding:9px 13px;background:#30213f}
+#nxStoryDialog .nxs-field{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#d2c2e8}
+#nxStoryDialog select{width:100%;padding:12px;color:#eee8fa;background:#181121;border:1px solid #48355c;border-radius:10px;font:inherit}
+#nxStoryDialog .nxs-pick{background:#2c1e3e;border:1px dashed #9b70df;border-radius:16px;text-align:center;padding:18px}
+#nxStoryDialog .nxs-pick input{margin-top:10px;font-size:12px;padding:8px}
+#nxStoryDialog .nxs-preview{display:grid;place-items:center;min-height:0;border-radius:14px;background:#110d18;overflow:hidden}
+#nxStoryDialog .nxs-preview img,#nxStoryDialog .nxs-preview video{display:block;width:100%;max-height:220px;object-fit:contain}
+#nxStoryDialog .nxs-selected{display:grid;gap:5px;max-height:160px;overflow:auto}
+#nxStoryDialog .nxs-selected label{display:flex;align-items:center;gap:10px;padding:8px;background:#271c36;border-radius:10px}
+#nxStoryDialog input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#9666e8}
+#nxStoryDialog .nxs-message{color:#c1a8e8;font-size:13px;overflow-wrap:anywhere;margin:0}
+#nxStoryDialog .nxs-action{background:#8050db;font-weight:650;padding:13px}
+#nxStoryDialog button:disabled{opacity:.5;cursor:default}
+#nxStoryDialog .nxs-view{background:#100b19;gap:10px;min-height:min(640px,85dvh)}
+#nxStoryDialog .nxs-segments{display:flex;gap:4px}
+#nxStoryDialog .nxs-segments span{height:3px;flex:1;background:#ffffff28;border-radius:4px}
+#nxStoryDialog .nxs-segments span.active{background:#d3afff}
+#nxStoryDialog .nxs-author{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+#nxStoryDialog .nxs-author .avatar{width:38px;height:38px;flex:none}
+#nxStoryDialog .nxs-author strong{display:block;overflow-wrap:anywhere;font-size:15px}
+#nxStoryDialog .nxs-author small{font-size:11px}
+#nxStoryDialog .nxs-media{display:grid;place-items:center;background:#09060d;min-height:170px;height:min(52dvh,460px);border-radius:16px;overflow:hidden;text-align:center;color:#ab9abc}
+#nxStoryDialog .nxs-media img,#nxStoryDialog .nxs-media video{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
+#nxStoryDialog .nxs-caption{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#nxStoryDialog .nxs-controls,#nxStoryDialog .nxs-reactions{display:flex;align-items:center;gap:6px;justify-content:space-between}
+#nxStoryDialog .nxs-controls button{flex:1;padding:10px;font-size:13px}
+#nxStoryDialog .nxs-reactions button{flex:1;min-width:0;padding:8px 0;font-size:21px;background:#21182e}
+#nxStoryDialog .nxs-reactions button.active{background:#55308d;outline:1px solid #be97ff}
+#nxStoryDialog .nxs-viewers{max-height:180px;overflow:auto;display:grid;gap:5px}
+#nxStoryDialog .nxs-viewer{display:flex;align-items:center;gap:8px;background:#281e37;border-radius:10px;padding:7px;font-size:13px}
+#nxStoryDialog .nxs-viewer .avatar{width:30px;height:30px;flex:none}
+#nxStoryDialog .nxs-viewer span{flex:1;overflow-wrap:anywhere}
+@media(max-width:600px){#nxStoryDialog{width:100%;max-height:100dvh;border-radius:20px 20px 0 0;margin:auto auto 0}#nxStoryDialog .nxs-page{padding:16px 16px calc(17px + env(safe-area-inset-bottom))}#nxStoryDialog .nxs-view{min-height:85dvh}}
+@media(prefers-reduced-motion:no-preference){#nxStoryDialog[open]{animation:nxsIn .16s ease-out}@keyframes nxsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+</style></head><body><section id="auth"><h1 class="logo">NEXORA</h1><p>Общайся без границ.</p><form id="login"><input id="email" type="email" placeholder="Электронная почта" required><div class="nxPasswordWrap"><input id="password" type="password" minlength="6" placeholder="Пароль" required><button type="button" id="nxPasswordToggle" aria-label="Показать пароль" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="nxPasswordSlash" d="M3 3l18 18" style="display:none"/></svg></button></div><div id="nxRegisterFields" hidden><div id="nxStrengthTrack" aria-hidden="true"><div id="nxStrengthBar"></div></div><div id="nxStrengthText" aria-live="polite">Используй длинный уникальный пароль.</div><input id="nxConfirmPassword" type="password" autocomplete="new-password" placeholder="Повтори пароль" disabled><div id="nxMatchText" aria-live="polite"></div></div><button class="primary" id="nxLoginSubmit" type="submit">Войти</button> <button type="button" id="signup">Регистрация</button><button type="button" id="nxCancelRegister" hidden>Назад ко входу</button></form><div id="authNotice" class="notice"></div></section><div id="app" hidden><nav><button id="home" class="active"><svg viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H5l2-4a8 8 0 1 1 14-4Z"/></svg>Чаты</button><button id="friends"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Контакты</button><button id="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Настройки</button><button id="profileTab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>Профиль</button></nav><aside><div class="top"><h2>Nexora</h2><button id="compose" title="Новый чат">✎</button></div><div class="account"><div id="myAvatar" class="avatar">N</div><span id="me"></span></div><input id="search" placeholder="Поиск по никнейму"><button id="find" hidden style="margin-top:8px">Найти</button><div id="results"></div><h3 id="listTitle">Чаты</h3><div id="people"></div><div id="notice" class="notice"></div></aside><main><header><button id="back">←</button> <span id="chatTitle">Личные сообщения</span></header><div id="selectionHead" hidden></div><div id="messages"><p>Выбери друга, чтобы начать общение.</p></div><div id="mediaNotice" hidden></div><form id="send" hidden><button type="button" id="attach" title="Прикрепить файл">📎</button><button type="button" id="nxSticker" title="Стикеры и GIF">☺</button><button type="button" id="voice" title="Записать голосовое">🎙</button><input type="file" id="mediaFile" hidden><input id="message" maxlength="4000" placeholder="Написать сообщение…" autocomplete="off" required><button class="primary" id="sendText" aria-label="Отправить">➤</button></form><div id="selectionFoot" hidden></div><section id="profileView" hidden><div class="profileCard"><div id="viewCover" class="cover"></div><div class="profileBody"><div id="viewAvatar"></div><h2 id="viewName"></h2><small id="viewUsername"></small><div id="viewBadges" class="badges"></div><p class="statusLine" id="viewStatus"></p><div id="viewNotice" class="notice"></div><button id="editProfile" class="primary">✎ Редактировать профиль</button><hr><h3>Биография</h3><p id="viewBio"></p><hr><h3>В Nexora с</h3><p id="viewDate"></p></div></div></section><section id="settingsView" hidden><div id="settingsRoot"><input id="settingsSearch" placeholder="Поиск настроек" aria-label="Поиск настроек"><div class="settingsGroup"><small class="groupLabel">Аккаунт</small><button class="settingsItem" id="accountSettings"><span id="settingsAvatar"></span><span class="settingsText"><strong id="settingsName"></strong><small id="settingsHandle"></small></span><span class="chev">›</span></button></div><div class="settingsGroup" id="settingsItems"></div><div class="settingsGroup"><button class="settingsItem" id="settingsLogout"><span class="settingIcon" style="background:#b94a61">↪</span><span class="settingsText">Выйти из аккаунта</span></button></div><small id="nxVersionFooter" class="groupLabel">Nexora · Dark Purple</small></div><div id="settingsDetail" hidden></div><div id="settingsNotice" class="notice"></div></section><section id="profile" hidden><h2>Мой профиль</h2><input id="username" placeholder="Никнейм (латиница, 3–24 символа)" maxlength="24"><input id="display" placeholder="Отображаемое имя" maxlength="60"><label class="fieldLabel">Аватарка</label><div id="editAvatar"></div><div class="uploadRow"><label class="nativeProfilePicker" id="pickAvatar">Выбрать из галереи<input id="avatarFile" type="file" accept="image/*" aria-label="Выбрать из галереи"></label><button id="clearAvatar">Удалить</button></div><input id="avatar" placeholder="Или прямая HTTPS-ссылка"><label class="fieldLabel">Баннер</label><div id="editCover" class="previewCover"></div><div class="uploadRow"><label class="nativeProfilePicker" id="pickBanner">Выбрать баннер<input id="bannerFile" type="file" accept="image/*" aria-label="Выбрать баннер"></label><button id="clearBanner">Удалить</button></div><input id="banner" placeholder="Или прямая HTTPS-ссылка"><label class="fieldLabel">Статус</label><input id="customStatus" maxlength="100" placeholder="Чем занимаешься?"><textarea id="bio" placeholder="О себе" maxlength="500"></textarea><label class="fieldLabel" for="profileColor">Цвет профиля</label><input id="profileColor" type="color" value="#8b5cf6"><label class="fieldLabel" for="decoration">Декорация аватарки</label><select id="decoration"><option value="none">Без декорации</option><option value="neon">Neon</option><option value="fire">Fire</option><option value="ice">Ice</option><option value="galaxy">Galaxy</option><option value="gold">Gold</option></select><label class="fieldLabel" for="presence">Статус доступности</label><select id="presence"><option value="online">В сети</option><option value="away">Отошёл</option><option value="dnd">Не беспокоить</option><option value="offline">Невидимый</option></select><button id="save" class="primary">Сохранить</button><div id="profileNotice" class="notice"></div></section></main></div><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const nxUrl='https://wlbdkmcixgukjqbcavfd.supabase.co',nxKey='sb_publishable_zqvcKh52w822o5zFc4dAGw_dM1sHX3k';
 const nxDefaultSlot='sb-wlbdkmcixgukjqbcavfd-auth-token',nxSlot=localStorage.getItem('nx.activeAccount')||nxDefaultSlot;
@@ -109,7 +163,7 @@ const prefKey='nexora-settings-v1';let prefs={};try{prefs=JSON.parse(localStorag
 function applyPrefs(){document.body.classList.toggle('reduceMotion',!!prefs.motion);document.body.classList.toggle('amoled',!!prefs.amoled);document.documentElement.style.setProperty('--chat-font',({small:'13px',normal:'15px',large:'19px'})[prefs.font]||'15px');document.documentElement.style.setProperty('--chat-bg',({plain:'transparent',purple:'#21182e',black:'#09090b'})[prefs.wall]||'transparent')}
 function savePref(k,v){prefs[k]=v;try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}applyPrefs()}
 applyPrefs();
-const NX_APP_VERSION='7.9.1';
+const NX_APP_VERSION='7.10.0';
 document.getElementById('nxVersionFooter').textContent=`Nexora ${NX_APP_VERSION} · Dark Purple`;
 const settingsDefs=[['accounts','Аккаунты','Добавить или переключить аккаунт','#8050db','<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M19 8v6m-3-3h6"/>'],['account','Аккаунт','Имя, никнейм, электронная почта','#278edb','<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>'],['chat','Настройки чатов','Обои, тема, размер текста','#eaa126','<path d="M21 11a8 8 0 0 1-8 8H5l2-4a8 8 0 1 1 14-4Z"/>'],['privacy','Конфиденциальность','Пароль и приватность','#39ad59','<circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-4-4 3-3"/>'],['notify','Уведомления','Разрешение браузера','#dc4e65','<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/>'],['data','Данные и память','Локальные настройки','#5279e4','<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>'],['folders','Папки с чатами','Скоро','#249bdb','<path d="M3 6h7l2 3h9v12H3Z"/>'],['devices','Устройства','Текущий сеанс','#25a5b8','<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8"/>'],['power','Энергосбережение','Уменьшение анимаций','#e88132','<rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M10 8l-3 5h5l-2 3"/>'],['language','Язык','Русский','#a653d9','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-7 6-7 12 0 18 7-6 7-12 0-18"/>'],['updates','Обновления','Проверить новую версию','#8050db','<path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 14-3M19 15a8 8 0 0 1-14 3"/>'],['about','О Nexora',`Версия ${NX_APP_VERSION}`,'#8050db','<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>']];
 function renderSettings(){const root=$('settingsItems');root.replaceChildren();const q=$('settingsSearch').value.toLowerCase();for(const [id,title,sub,color,path] of settingsDefs){if(!(title+' '+sub).toLowerCase().includes(q))continue;const b=document.createElement('button');b.className='settingsItem';b.innerHTML=`<span class="settingIcon" style="background:${color}"><svg viewBox="0 0 24 24">${path}</svg></span><span class="settingsText"><span>${title}</span><small>${sub}</small></span><span class="chev">›</span>`;b.onclick=()=>openDetail(id,title);root.append(b)}}
@@ -444,5 +498,221 @@ const nxStickerPack=['💜','😂','🥰','😎','😭','🔥','😡','👋','�
 function nxStickerFile(emoji){return new Promise((resolve,reject)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.font='150px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(emoji,128,138);c.toBlob(b=>b?resolve(new File([b],'sticker.png',{type:'image/png'})):reject(Error('Не удалось создать стикер')),'image/png')})}
 function nxStickerPanel(send){document.getElementById('nxStickerPanel')?.remove();const uid=user?.id;if(!uid)return;const key='nx-sticker-'+uid;let state={recent:[],fav:[]};try{state=JSON.parse(localStorage.getItem(key))||state}catch{};const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};const overlay=document.createElement('div');overlay.id='nxStickerPanel';const sheet=document.createElement('div');sheet.className='nxStickerSheet';overlay.append(sheet);document.body.append(overlay);overlay.onclick=e=>{if(e.target===overlay&&!busy)overlay.remove()};let busy=false,mode='pack';const head=document.createElement('strong');head.textContent='Стикеры и GIF';const close=document.createElement('button');close.textContent='✕';close.style.float='right';close.onclick=()=>{if(!busy)overlay.remove()};const tabs=document.createElement('div');tabs.className='nxStickerTabs';const grid=document.createElement('div');grid.className='nxStickerGrid';const status=document.createElement('p');const file=document.createElement('input');file.type='file';file.accept='image/png,image/webp,image/gif,image/jpeg';file.hidden=true;sheet.append(close,head,tabs,grid,status,file);async function deliver(f,emoji){if(busy)return;busy=true;status.textContent='Отправка…';try{if(user?.id!==uid)throw Error('Аккаунт изменился');if(!f.size||f.size>20*1024*1024||!['image/png','image/webp','image/gif','image/jpeg'].includes(f.type))throw Error('Выберите PNG, WEBP, JPG или GIF до 20 МБ');await send(f);if(emoji){state.recent=[emoji,...state.recent.filter(x=>x!==emoji)].slice(0,16);save()}overlay.remove()}catch(e){status.textContent=e.message||String(e)}finally{busy=false}}function draw(){grid.replaceChildren();status.textContent='';if(mode==='upload'){const b=document.createElement('button');b.textContent='Выбрать файл';b.style.fontSize='15px';b.style.gridColumn='1 / -1';b.onclick=()=>file.click();grid.append(b);return}const items=mode==='recent'?state.recent:mode==='fav'?state.fav:nxStickerPack;for(const emoji of items){const tile=document.createElement('div');const b=document.createElement('button');b.textContent=emoji;b.style.width='100%';b.onclick=async()=>{try{await deliver(await nxStickerFile(emoji),emoji)}catch(e){status.textContent=e.message}};const star=document.createElement('button');star.textContent=state.fav.includes(emoji)?'★':'☆';star.style.cssText='font-size:16px;min-height:24px;width:100%;padding:0';star.onclick=()=>{state.fav=state.fav.includes(emoji)?state.fav.filter(x=>x!==emoji):[...state.fav,emoji];save();draw()};tile.append(b,star);grid.append(tile)}if(!items.length)status.textContent='Пока пусто'}for(const [id,label] of [['pack','Nexora'],['recent','Недавние'],['fav','Избранное'],['upload','GIF / файл']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(!busy){mode=id;draw()}};tabs.append(b)}file.onchange=()=>{const f=file.files[0];file.value='';if(f)deliver(f)};draw()}
 $('nxSticker').onclick=()=>{if(!peer||!user)return;const target={u:user.id,p:peer.id};nxStickerPanel(f=>uploadMedia(f,'image',target,f.type==='image/gif'?'GIF':'Стикер'))};
+
+/* Nexora Stories — user-scoped, private media, no change to chat data. */
+const nxStories=(()=>{
+  const cols='id,user_id,media_path,media_kind,caption,audience,created_at,expires_at';
+  const bucket=db.storage.from('nexora-stories');
+  const mime=['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'];
+  const emojis=['💜','🔥','😍','😂','👏','😢'];
+  const el=(tag,cls='',value='')=>{const x=document.createElement(tag);if(cls)x.className=cls;if(value)x.textContent=value;return x};
+  const btn=(label,fn,cls='')=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
+  const bar=el('section');bar.id='nxStoryBar';bar.hidden=true;
+  const head=el('div','nxs-head');head.append(el('strong','','Истории'),btn('Обновить',()=>refresh(true)));
+  const track=el('div','nxs-track');const note=el('div','nxs-note');note.hidden=true;
+  bar.append(head,track,note);$('listTitle').before(bar);
+  const dialog=el('dialog');dialog.id='nxStoryDialog';dialog.setAttribute('aria-label','Истории Nexora');document.body.append(dialog);
+  let owner=null,rows=[],profiles=new Map(),seen=new Map(),last=0,seq=0,pending=null,viewSeq=0,mediaUrl=null,expiryTimer=null,busy=false,activeStory=null;
+  const current=()=>user?.id||null;
+  const alive=(id,token)=>current()===id&&dialog.open&&viewSeq===token;
+  const message=(e)=>e?.message||String(e);
+  function cleanupMedia(){clearTimeout(expiryTimer);expiryTimer=null;dialog.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}}
+  function close(){if(busy)return;viewSeq++;activeStory=null;cleanupMedia();if(dialog.open)dialog.close();dialog.replaceChildren()}
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
+  function reset(){seq++;owner=current();rows=[];profiles.clear();seen.clear();last=0;pending=null;busy=false;close();track.replaceChildren();note.hidden=true;visibility()}
+  function visibility(){bar.hidden=!current()||!profile||tab!=='home'||nxArchiveMode||!!$('search').value.trim()}
+  function person(id){return profiles.get(id)||(id===current()?profile:null)||{id,display_name:'Пользователь'};}
+  function active(){return rows.filter(s=>Date.parse(s.expires_at)>Date.now())}
+  function draw(){
+    visibility();if(bar.hidden)return;const uid=current(),scroll=track.scrollLeft;track.replaceChildren();
+    function item(label,p,fn,style='',plus=false){
+      const b=btn('',fn,'nxs-item');b.setAttribute('aria-label',label);
+      const ring=el('span','nxs-ring '+style);ring.append(plus?el('span','nxs-plus','+'):avatar(p));b.append(ring,el('span','nxs-label',label));track.append(b);
+    }
+    item('Добавить',null,compose,'add',true);
+    const groups=new Map();
+    for(const s of active()){if(!groups.has(s.user_id))groups.set(s.user_id,[]);groups.get(s.user_id).push(s)}
+    const entries=[...groups].sort(([a],[b])=>a===uid?-1:b===uid?1:0);
+    for(const [id,list] of entries){
+      const p=person(id),all=list.every(s=>seen.has(s.id));
+      item(id===uid?'Мои истории':p.display_name||p.username||'История',p,()=>openViewer(id),all?'seen':'');
+    }
+    track.scrollLeft=scroll;
+  }
+  async function refresh(force=false){
+    const uid=current();if(!uid||!profile||tab!=='home')return;
+    if(owner!==uid)reset();
+    visibility();if(!track.children.length)draw();
+    if(pending&&!force)return pending;
+    if(!force&&Date.now()-last<25000)return;
+    const token=++seq;last=Date.now();
+    const task=(async()=>{
+      try{
+        const r=await db.from('nx_stories').select(cols).order('created_at',{ascending:false}).limit(150);fail(r.error);
+        const ids=[...new Set(r.data.map(s=>s.user_id))],storyIds=r.data.map(s=>s.id);
+        const [p,v]=await Promise.all([
+          ids.length?db.from('profiles').select('id,display_name,avatar_url,username,avatar_decoration').in('id',ids):{data:[]},
+          storyIds.length?db.from('nx_story_views').select('story_id,reaction').eq('viewer_id',uid).in('story_id',storyIds):{data:[]}
+        ]);
+        if(current()!==uid||token!==seq)return;
+        fail(p.error);fail(v.error);
+        rows=r.data;profiles=new Map(p.data.map(x=>[x.id,x]));seen=new Map(v.data.map(x=>[x.story_id,x.reaction]));
+        note.hidden=true;draw();
+      }catch(e){if(current()===uid&&token===seq){note.hidden=false;note.textContent='Истории пока недоступны. Нажмите «Обновить».';console.warn('Nexora Stories:',message(e));draw()}}
+    })();
+    pending=task;try{await task}finally{if(pending===task)pending=null;}
+  }
+  function page(title,view=false){
+    cleanupMedia();activeStory=null;viewSeq++;dialog.replaceChildren();
+    const root=el('div','nxs-page'+(view?' nxs-view':''));
+    const top=el('div','nxs-top');top.append(el('h2','',title),btn('✕',close));
+    root.append(top);dialog.append(root);if(!dialog.open)dialog.showModal();return {root,top,token:viewSeq};
+  }
+  async function compose(){
+    if(!current()||!profile||busy)return;
+    const uid=current(),{root,token}=page('Новая история');
+    const pick=el('label','nxs-pick','Фото, GIF или видео · до 25 МБ');
+    const f=el('input');f.type='file';f.accept=mime.join(',');pick.append(f);
+    const preview=el('div','nxs-preview');preview.hidden=true;
+    const field=el('label','nxs-field','Подпись');
+    const caption=el('textarea');caption.rows=2;caption.maxLength=500;caption.placeholder='Расскажите о моменте…';field.append(caption);
+    const audienceField=el('label','nxs-field','Кто может посмотреть');
+    const select=el('select');for(const [v,t] of [['contacts','Мои контакты'],['all','Все пользователи Nexora'],['selected','Выбранные контакты'],['private','Только я']]){const o=el('option','',t);o.value=v;select.append(o)}audienceField.append(select);
+    const choices=el('div','nxs-selected');choices.hidden=true;let contactsReady=false;
+    const status=el('p','nxs-message');const publish=btn('Опубликовать',submit,'nxs-action');publish.disabled=true;
+    root.append(pick,preview,field,audienceField,choices,status,publish);
+    let file=null;
+    f.onchange=()=>{
+      cleanupMedia();preview.replaceChildren();preview.hidden=true;file=null;publish.disabled=true;status.textContent='';
+      const selected=f.files?.[0];if(!selected)return;
+      if(!mime.includes(selected.type)){status.textContent='Поддерживаются JPG, PNG, WebP, GIF, MP4, WebM и MOV.';return;}
+      if(!selected.size||selected.size>25*1024*1024){status.textContent='Выберите файл до 25 МБ.';return;}
+      file=selected;mediaUrl=URL.createObjectURL(file);const m=el(file.type.startsWith('video/')?'video':'img');m.src=mediaUrl;
+      if(m.tagName==='VIDEO'){m.controls=true;m.playsInline=true;m.preload='metadata'}else m.alt='Предпросмотр истории';
+      preview.append(m);preview.hidden=false;publish.disabled=false;
+    };
+    select.onchange=async()=>{
+      choices.hidden=select.value!=='selected';if(choices.hidden||contactsReady)return;
+      choices.textContent='Загрузка контактов…';
+      try{
+        const contacts=await groupContacts();if(!alive(uid,token))return;
+        choices.replaceChildren();contactsReady=true;
+        for(const p of contacts.slice(0,100)){const l=el('label');const i=el('input');i.type='checkbox';i.value=p.id;l.append(i,el('span','',p.display_name));choices.append(l)}
+        if(!contacts.length)choices.textContent='Нет подтверждённых контактов';
+      }catch(e){if(alive(uid,token))choices.textContent='Не удалось загрузить контакты. Смените вариант и попробуйте снова.'}
+    };
+    async function submit(){
+      if(busy||!file||!alive(uid,token))return;
+      const audience=select.value,ids=audience==='selected'?[...choices.querySelectorAll('input:checked')].map(i=>i.value):[];
+      if(audience==='selected'&&!ids.length){status.textContent='Выберите хотя бы один контакт.';return;}
+      const id=crypto.randomUUID(),path=uid+'/'+id,data=file,kind=data.type.startsWith('video/')?'video':'image';
+      busy=true;[f,caption,select,publish,...choices.querySelectorAll('input')].forEach(x=>x.disabled=true);status.textContent='Загрузка истории…';
+      let uploaded=false,saved=false;
+      try{
+        fail((await bucket.upload(path,data,{contentType:data.type,upsert:false,cacheControl:'0'})).error);uploaded=true;
+        if(!alive(uid,token))throw Error('Аккаунт изменился');
+        fail((await db.from('nx_stories').insert({id,user_id:uid,media_kind:kind,caption:caption.value.trim(),audience,audience_ids:ids})).error);saved=true;
+        if(alive(uid,token)){busy=false;close();await refresh(true)}
+      }catch(e){
+        // A network error can occur after the insert committed; verify before deleting media.
+        if(uploaded&&!saved&&current()===uid){try{const check=await db.from('nx_stories').select('id').eq('id',id).maybeSingle();if(!check.error&&!check.data)await bucket.remove([path]);}catch{}}
+        if(alive(uid,token))status.textContent='Не удалось опубликовать: '+message(e);
+      }finally{if(alive(uid,token)){busy=false;[f,caption,select,publish,...choices.querySelectorAll('input')].forEach(x=>x.disabled=false)}}
+    }
+  }
+  function openViewer(authorId,storyId){
+    const list=active().filter(s=>s.user_id===authorId).sort((a,b)=>a.created_at.localeCompare(b.created_at));
+    if(!list.length){close();refresh(true);return}
+    const ix=storyId?list.findIndex(s=>s.id===storyId):list.findIndex(s=>!seen.has(s.id));
+    show(list,ix<0?0:ix);
+  }
+  async function show(list,i){
+    if(busy)return;const s=list[i],uid=current();if(!s||!uid){close();return;}
+    if(Date.parse(s.expires_at)<=Date.now()){close();refresh(true);return}
+    const p=person(s.user_id),{root,top,token}=page('',true);activeStory=s;
+    const author=el('div','nxs-author');author.append(avatar(p));
+    const who=el('div');who.append(el('strong','',p.display_name||'Пользователь'),el('small','',new Date(s.created_at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));author.append(who);top.replaceChild(author,top.firstChild);
+    const segments=el('div','nxs-segments');list.forEach((_,n)=>segments.append(el('span',n<=i?'active':'')));root.prepend(segments);
+    const media=el('div','nxs-media','Загрузка…');root.append(media);
+    if(s.caption)root.append(el('p','nxs-caption',s.caption));
+    const controls=el('div','nxs-controls');const prev=btn('‹ Назад',()=>show(list,i-1)),next=btn(i===list.length-1?'Закрыть':'Далее ›',()=>i===list.length-1?close():show(list,i+1));prev.disabled=i===0;controls.append(prev,next);root.append(controls);
+    const status=el('p','nxs-message');root.append(status);
+    let recorded=false;const own=s.user_id===uid;
+    const ready=async()=>{
+      if(!alive(uid,token)||recorded)return;recorded=true;
+      if(own)return;
+      const v=await db.from('nx_story_views').upsert({story_id:s.id,viewer_id:uid},{onConflict:'story_id,viewer_id',ignoreDuplicates:true});
+      if(!alive(uid,token))return;
+      if(v.error){status.textContent='Не удалось сохранить просмотр.';recorded=false;return;}
+      if(!seen.has(s.id))seen.set(s.id,null);draw();
+      reactButtons.forEach(b=>b.disabled=false);reply.disabled=false;
+    };
+    const reactButtons=[];let reply;
+    if(own){
+      const owners=el('div','nxs-controls'),viewers=el('div','nxs-viewers');viewers.hidden=true;
+      const views=btn('Просмотры',async()=>{
+        viewers.hidden=!viewers.hidden;if(viewers.hidden)return;viewers.textContent='Загрузка…';
+        try{
+          const r=await db.from('nx_story_views').select('viewer_id,reaction,viewed_at').eq('story_id',s.id).order('viewed_at',{ascending:false}).limit(100);fail(r.error);
+          const ids=r.data.map(x=>x.viewer_id);const ps=ids.length?await db.from('profiles').select('id,display_name,avatar_url').in('id',ids):{data:[]};fail(ps.error);
+          if(!alive(uid,token))return;
+          const map=new Map(ps.data.map(x=>[x.id,x]));viewers.replaceChildren();
+          views.textContent='Просмотры'+(r.data.length===100?' 100+':' '+r.data.length);
+          for(const row of r.data){const pr=map.get(row.viewer_id)||person(row.viewer_id),li=el('div','nxs-viewer');li.append(avatar(pr),el('span','',pr.display_name),el('strong','',row.reaction||''));viewers.append(li)}
+          if(!ids.length)viewers.textContent='Пока никто не посмотрел';
+        }catch(e){if(alive(uid,token))viewers.textContent='Не удалось загрузить просмотры'}
+      });
+      const remove=btn('Удалить',async()=>{
+        if(busy||!alive(uid,token)||!confirm('Удалить эту историю?'))return;
+        busy=true;remove.disabled=true;
+        try{
+          fail((await db.from('nx_stories').delete().eq('id',s.id).eq('user_id',uid)).error);
+          const result=await bucket.remove([s.media_path]);
+          if(result.error)console.warn('Nexora Stories media cleanup:',result.error.message);
+          rows=rows.filter(x=>x.id!==s.id);if(alive(uid,token)){busy=false;close();draw();await refresh(true)}
+        }catch(e){if(alive(uid,token)){busy=false;remove.disabled=false;status.textContent=message(e)}}
+      });
+      owners.append(views,remove);root.append(owners,viewers);
+    }else{
+      const reactions=el('div','nxs-reactions');
+      const paint=()=>reactButtons.forEach((b,n)=>b.classList.toggle('active',seen.get(s.id)===emojis[n]));
+      for(const emoji of emojis){
+        const b=btn(emoji,async()=>{
+          if(busy||!recorded||!alive(uid,token))return;
+          busy=true;reactButtons.forEach(x=>x.disabled=true);const reaction=seen.get(s.id)===emoji?null:emoji;
+          try{fail((await db.from('nx_story_views').update({reaction}).eq('story_id',s.id).eq('viewer_id',uid)).error);if(alive(uid,token)){seen.set(s.id,reaction);paint();status.textContent=reaction?'Реакция отправлена':'Реакция убрана'}}
+          catch(e){if(alive(uid,token))status.textContent='Не удалось поставить реакцию: '+message(e)}
+          finally{busy=false;if(alive(uid,token))reactButtons.forEach(x=>x.disabled=false)}
+        });b.disabled=true;b.setAttribute('aria-label','Реакция '+emoji);reactButtons.push(b);reactions.append(b);
+      }
+      reply=btn('Ответить в личном чате',async()=>{
+        if(!alive(uid,token)||busy)return;close();try{await openChat(p);if(current()===uid&&peer?.id===s.user_id){const input=$('message');if(!input.value)input.value='Ответ на историю: ';input.focus();syncComposer()}}catch(e){notice(message(e))}
+      });reply.disabled=true;root.append(reactions,reply);paint();
+    }
+    expiryTimer=setTimeout(()=>{if(alive(uid,token)){busy=false;close();refresh(true)}},Math.max(0,Date.parse(s.expires_at)-Date.now()));
+    try{
+      const r=await bucket.download(s.media_path);fail(r.error);
+      if(!alive(uid,token))return;
+      if(Date.parse(s.expires_at)<=Date.now()){close();refresh(true);return;}
+      mediaUrl=URL.createObjectURL(r.data);
+      const m=el(s.media_kind==='video'?'video':'img');m.src=mediaUrl;
+      m.onerror=()=>{if(alive(uid,token)){media.textContent='Не удалось открыть этот формат.';status.textContent='Попробуйте другое фото или видео.'}};
+      if(s.media_kind==='video'){m.controls=true;m.playsInline=true;m.preload='metadata';m.onloadeddata=()=>ready().catch(e=>{if(alive(uid,token))status.textContent=message(e)})}
+      else{m.alt='История '+(p.display_name||'');m.onload=()=>ready().catch(e=>{if(alive(uid,token))status.textContent=message(e)})}
+      media.replaceChildren(m);
+      if(m.tagName==='IMG'&&m.complete&&m.naturalWidth)ready().catch(console.warn);
+    }catch(e){if(alive(uid,token))media.textContent='История недоступна или её срок истёк.'}
+  }
+  const oldStart=start;start=async function(session){reset();try{return await oldStart(session)}finally{if(current())refresh(true);else reset()}};
+  const oldList=loadFriends;loadFriends=async function(...args){try{return await oldList(...args)}finally{visibility();refresh()}};
+  const oldTab=setTab;setTab=function(t){oldTab(t);visibility();if(t==='home')refresh()};
+  const oldRender=nxChatRender;nxChatRender=function(){oldRender();visibility()};
+  $('search').addEventListener('input',visibility);
+  window.addEventListener('focus',()=>{if(activeStory&&Date.parse(activeStory.expires_at)<=Date.now()){busy=false;close()}refresh(true)});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();refresh(true)}});
+  setInterval(()=>{if(!document.hidden&&current()&&profile&&tab==='home'){if(rows.some(s=>Date.parse(s.expires_at)<=Date.now())){rows=active();draw()}refresh()}},30000);
+  return {refresh};
+})();
 
 </script><script>if('serviceWorker' in navigator && location.protocol==='https:' && !window.Capacitor?.isNativePlatform?.()){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA:',e)));}</script><script>document.addEventListener('selectstart',e=>{if(e.target instanceof Element && e.target.closest('.bubble,.nxGroupMessage,#actionOverlay .actionMenu')&&!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();},true);</script></body></html>
